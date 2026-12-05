@@ -75,7 +75,7 @@ import AnyKanaCore
     }
 
     /// ⌃Space を送ってから、⌃ を離すまでに待つ時間
-    private static let controlReleaseDelay: Duration = .milliseconds(10)
+    private static let controlReleaseDelay: Duration = .milliseconds(20)
 
     private static func find(_ id: String, in sources: [TISInputSource]) -> TISInputSource? {
         sources.first { stringProperty($0, kTISPropertyInputSourceID) == id }
