@@ -49,28 +49,33 @@ import AnyKanaCore
             try? await Task.sleep(for: Self.stepDelay)
             TISSelectInputSource(abc)
             try? await Task.sleep(for: Self.stepDelay)
-            Self.postControlSpace()
+            await Self.postControlSpace()
             logger.info("selected \(id, privacy: .public)")
         }
     }
 
     /// ⌃ を押したまま Space を押して離し、⌃ も離したふりをする。
-    private static func postControlSpace() {
+    /// ⌃ を離すのは、少し待ってから送る。macOS 26.4 では、4つを続けて送ると切り替えが止まり、次に修飾キーが
+    /// 動くまで効かない。Space の前後にも間を空けると、⌃Space が二重に効いて戻ってしまうことがある
+    /// （要件の「API で選んでから ⌃Space で戻す」）。
+    private static func postControlSpace() async {
         let source = CGEventSource(stateID: .hidSystemState)
         let control: CGKeyCode = 59
         let space: CGKeyCode = 49
-        let keys: [(CGKeyCode, Bool, CGEventFlags)] = [
-            (control, true, .maskControl),
-            (space, true, .maskControl),
-            (space, false, .maskControl),
-            (control, false, []),
-        ]
-        for (keyCode, keyDown, flags) in keys {
+        let post = { (keyCode: CGKeyCode, keyDown: Bool, flags: CGEventFlags) in
             let event = CGEvent(keyboardEventSource: source, virtualKey: keyCode, keyDown: keyDown)
             event?.flags = flags
             event?.post(tap: .cghidEventTap)
         }
+        post(control, true, .maskControl)
+        post(space, true, .maskControl)
+        post(space, false, .maskControl)
+        try? await Task.sleep(for: controlReleaseDelay)
+        post(control, false, [])
     }
+
+    /// ⌃Space を送ってから、⌃ を離すまでに待つ時間
+    private static let controlReleaseDelay: Duration = .milliseconds(10)
 
     private static func find(_ id: String, in sources: [TISInputSource]) -> TISInputSource? {
         sources.first { stringProperty($0, kTISPropertyInputSourceID) == id }
