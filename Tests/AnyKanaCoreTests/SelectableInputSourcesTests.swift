@@ -1,7 +1,7 @@
 import Testing
 @testable import AnyKanaCore
 
-/// 2026-10-23 に macOS 26.5 で見た入力ソースの性質を、そのまま写したもの
+/// macOS 26.5 で確かめた入力ソースの性質を写したサンプル
 private enum Sample {
     static let abc = InputSourceTraits(
         id: InputSourceID.abc, kind: .standalone, bundleID: nil, isEnabled: true, isSelectCapable: true)

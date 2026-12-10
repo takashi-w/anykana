@@ -5,7 +5,7 @@ import AnyKanaCore
 
 /// 行き先（Destination）を、実際の切り替えに直す。
 @MainActor final class InputSourceSelector {
-    /// API で選んでから、次に進むまで待つ時間。spike（zhuyin-probe の prev）と同じ
+    /// API で選んでから、次の切り替えに進むまで待つ時間
     private static let stepDelay: Duration = .milliseconds(50)
     /// 目的の入力ソースと ⌃Space の間にはさむ入力ソース
     private static let abcID = InputSourceID.abc
@@ -32,7 +32,7 @@ import AnyKanaCore
     }
 
     /// 入力ソースを ID で選ぶ。API で選ぶだけでは表示しか変わらないことがあるので、目的 → ABC と選んでから
-    /// ⌃Space（前の入力ソースを選択）を送り、macOS 自身の切り替えで目的に戻す（要件の「決めたこと」）。
+    /// ⌃Space（前の入力ソースを選択）を送り、macOS 自身の切り替えで目的に戻す。
     /// もうその入力ソースなら、何もしない。
     private func selectInputSource(id: String) {
         let sources = InstalledInputSources.selectableSources()
@@ -56,8 +56,7 @@ import AnyKanaCore
 
     /// ⌃ を押したまま Space を押して離し、⌃ も離したふりをする。
     /// ⌃ を離すのは、少し待ってから送る。macOS 26.4 では、4つを続けて送ると切り替えが止まり、次に修飾キーが
-    /// 動くまで効かない。Space の前後にも間を空けると、⌃Space が二重に効いて戻ってしまうことがある
-    /// （要件の「API で選んでから ⌃Space で戻す」）。
+    /// 動くまで効かない。Space の前後にも間を空けると、⌃Space が二重に効いて戻ってしまうことがある。
     private static func postControlSpace() async {
         let source = CGEventSource(stateID: .hidSystemState)
         let control: CGKeyCode = 59

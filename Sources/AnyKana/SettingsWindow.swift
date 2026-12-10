@@ -2,7 +2,7 @@ import AnyKanaCore
 import AppKit
 import SwiftUI
 
-/// 対応表を置き直す小さな画面。動いている AnyKana をもう一度開いたときだけ出す（要件の「決めたこと」）。
+/// 対応表を置き直す小さな画面。動いている AnyKana をもう一度開いたときだけ出す。
 @MainActor final class SettingsWindow {
     private let store: KeyMapStore
     private var window: NSWindow?
@@ -75,7 +75,7 @@ struct SettingsView: View {
                 }
             } footer: {
                 if store.keyMap.inputSources[.globe] != nil {
-                    // macOS の 🌐 の巡回と二重に動かないように（要件の「決めたこと」）。リンクは設定を開くだけ
+                    // macOS の 🌐 の巡回と二重に動かないように案内を出す。リンクは設定を開くだけ
                     Text("globe.note")
                         .font(.caption)
                         .foregroundStyle(.secondary)

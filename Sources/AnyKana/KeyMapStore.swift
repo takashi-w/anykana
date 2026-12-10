@@ -24,7 +24,7 @@ import Observation
         logger.info("\(slot.rawValue, privacy: .public) -> \(id ?? "none", privacy: .public)")
     }
 
-    /// 選べる入力ソースの割り当てだけを残し、外した入力ソースの枠を空ける（要件の「決めたこと」）。
+    /// 選べる入力ソースの割り当てだけを残し、外した入力ソースの枠を空ける。
     func keepOnly(available ids: [String]) {
         let kept = keyMap.keepingOnly(available: ids)
         guard kept != keyMap else { return }
