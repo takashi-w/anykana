@@ -1,10 +1,10 @@
 #!/usr/bin/env swift
-// アプリのアイコン（Resources/AppIcon.icns）を描いて作る（2026-10-23）。
+// アプリのアイコン（Resources/AppIcon.icns と README 用の Resources/AppIcon.png）を描いて作る。
 // 使い方: swift scripts/make-icon.swift（リポジトリの直下で）。途中の PNG は .build/AppIcon.iconset に置く
 //
 // 形は macOS のアイコンの格子に合わせる: 1024 の画面の中央に 824 の角丸の正方形。
 // macOS 26 は、この形に収まらないアイコンを灰色の枠に入れて出すので、角丸の全体をキーにする。
-// 絵は、色の場のキーに白い ⌘（どの入力ソースでも選べる）。決めた理由は docs/requirements.md の「アイコン」
+// 絵は、色の場のキーに白い ⌘（どの入力ソースでも選べる）。
 import AppKit
 
 let canvas: CGFloat = 1024
@@ -115,6 +115,8 @@ for points in [16, 32, 128, 256, 512] {
     try png(pixels: points).write(to: iconset.appendingPathComponent("icon_\(points)x\(points).png"))
     try png(pixels: points * 2).write(to: iconset.appendingPathComponent("icon_\(points)x\(points)@2x.png"))
 }
+
+try png(pixels: 256).write(to: URL(fileURLWithPath: "Resources/AppIcon.png"))
 
 let iconutil = Process()
 iconutil.executableURL = URL(fileURLWithPath: "/usr/bin/iconutil")
